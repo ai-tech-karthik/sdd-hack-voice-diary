@@ -27,7 +27,7 @@ New repo to be created during step 11. Karthik provides PAT at `/build` time. Ag
   Acceptance: On `docker-compose up`, all 8 tables are created in `backend/data/wise_diary.db` with correct schema. No startup errors.
   Verify: Run `docker-compose up`, then `sqlite3 backend/data/wise_diary.db ".tables"` — all 8 table names appear.
 
-- [ ] **3. FastAPI skeleton — main.py, CORS, all routers scaffolded, Pydantic schemas**
+- [x] **3. FastAPI skeleton — main.py, CORS, all routers scaffolded, Pydantic schemas**
   Spec ref: `spec.md > Backend > FastAPI Application`, `spec.md > Backend > Router: Sessions`, `spec.md > Backend > Router: Diary`, `spec.md > Backend > Router: Persona`, `spec.md > Backend > Router: Summaries`, `spec.md > Backend > Router: Admin`, `spec.md > Backend > Router: Settings`
   What to build: Complete `backend/main.py` — FastAPI app, CORS middleware allowing `http://localhost:3000`, register all 6 routers (sessions, diary, persona, summaries, admin, settings), DB init on startup, `/healthz` endpoint. Write all 6 router files with every route stub returning placeholder 200 responses: `sessions.py` (GET /sessions/context, POST /sessions/start, POST /sessions/{id}/complete), `diary.py` (GET /diary/entries, GET /diary/entries/{id}), `persona.py` (GET /persona/graph), `summaries.py` (GET /summaries/{period}), `admin.py` (POST /admin/set-pin, POST /admin/verify-pin), `settings.py` (GET /settings, PUT /settings). Write `backend/app/schemas.py` with Pydantic models for every request and response shape defined in the spec.
   Acceptance: All 11 routes are registered and return 200 (or appropriate stub) with no import errors. FastAPI auto-generated docs at `http://localhost:8000/docs` show all routes.
