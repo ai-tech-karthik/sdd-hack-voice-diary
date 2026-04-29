@@ -1,5 +1,5 @@
-// PrayerPage — implemented in step 6
+import PrayerScreen from '../components/PrayerScreen'
 
 export default function PrayerPage() {
-  return <div />;
+  return <PrayerScreen />
 }

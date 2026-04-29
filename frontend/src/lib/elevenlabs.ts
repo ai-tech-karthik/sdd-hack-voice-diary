@@ -1,1 +1,2 @@
-// ElevenLabs client helpers — implemented in step 6
+// ElevenLabs wrapper — implemented in step 7
+export {}

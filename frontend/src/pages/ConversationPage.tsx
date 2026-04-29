@@ -1,5 +1,12 @@
-// ConversationPage — implemented in step 6
+import NightSkyBackground from '../components/NightSkyBackground'
+import ConversationWidget from '../components/ConversationWidget'
 
 export default function ConversationPage() {
-  return <div />;
+  return (
+    <NightSkyBackground>
+      <div className="flex flex-col items-center justify-center min-h-screen">
+        <ConversationWidget />
+      </div>
+    </NightSkyBackground>
+  )
 }
