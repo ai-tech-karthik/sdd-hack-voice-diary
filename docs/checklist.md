@@ -33,7 +33,7 @@ New repo to be created during step 11. Karthik provides PAT at `/build` time. Ag
   Acceptance: All 11 routes are registered and return 200 (or appropriate stub) with no import errors. FastAPI auto-generated docs at `http://localhost:8000/docs` show all routes.
   Verify: `curl http://localhost:8000/docs` returns HTML. Hit 3-4 routes with curl and confirm they return without 500 errors.
 
-- [ ] **4. Session endpoints + ElevenLabs signed URL service**
+- [x] **4. Session endpoints + ElevenLabs signed URL service**
   Spec ref: `spec.md > Backend > Router: Sessions`, `spec.md > Backend > Service: ElevenLabs`
   What to build: Implement `backend/app/services/elevenlabs.py` — `generate_signed_url(agent_id) -> str` that calls the ElevenLabs REST API using `ELEVENLABS_API_KEY` from env to return a signed conversation URL. Fully implement `GET /sessions/context` — reads `user_profile` table; if no row returns `{is_first_run: true}`; if row exists queries last session's `follow_up_items`, `agent_name`, known people from `people` table, and settings; returns the full context object as specified. Fully implement `POST /sessions/start` — creates a new `sessions` row with `status: active`, calls `generate_signed_url`, returns `{session_id, signed_url}`. Fully implement `POST /sessions/{id}/complete` — stores transcript JSON in `sessions.transcript`, sets `status: complete` and `ended_at`, enqueues `post_session_processing(session_id)` via FastAPI `BackgroundTasks`, returns 200 immediately.
   Acceptance: `GET /sessions/context` returns `{is_first_run: true}` on an empty DB. `POST /sessions/start` creates a sessions row and returns a signed URL string. `POST /sessions/{id}/complete` returns 200 immediately with the session row updated in the DB.

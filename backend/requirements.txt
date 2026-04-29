@@ -4,3 +4,4 @@ sqlalchemy==2.0.35
 anthropic==0.37.1
 elevenlabs==1.9.0
 python-dotenv==1.0.1
+requests==2.32.3
