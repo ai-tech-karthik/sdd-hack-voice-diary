@@ -21,7 +21,7 @@ New repo to be created during step 11. Karthik provides PAT at `/build` time. Ag
   Acceptance: `docker-compose up` brings both containers online without errors. Backend returns 200 on `GET /healthz` (add a minimal health endpoint). Frontend container starts without crashing.
   Verify: Run `docker-compose up` and confirm both services are running. `curl http://localhost:8000/healthz` returns `{"status": "ok"}`.
 
-- [ ] **2. Data model — SQLAlchemy ORM models and database initialization**
+- [x] **2. Data model — SQLAlchemy ORM models and database initialization**
   Spec ref: `spec.md > Data Model`, `spec.md > Backend > FastAPI Application`
   What to build: Write `backend/app/database.py` — SQLAlchemy engine pointing to `./data/wise_diary.db`, `SessionLocal`, `Base`, and `get_db` dependency. Write `backend/app/models.py` — declare all 8 ORM table classes exactly as specified: `UserProfile`, `Session`, `DiaryEntry`, `Entity`, `Person`, `SessionEntity`, `DomainScore`, `Summary`. Column types, nullable flags, foreign keys, and defaults must match the spec exactly. Wire `Base.metadata.create_all(bind=engine)` into `main.py` startup so tables are created on first boot. No migrations needed — SQLite, create-if-not-exists only.
   Acceptance: On `docker-compose up`, all 8 tables are created in `backend/data/wise_diary.db` with correct schema. No startup errors.
