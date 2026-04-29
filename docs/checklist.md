@@ -75,7 +75,7 @@ New repo to be created during step 11. Karthik provides PAT at `/build` time. Ag
   Acceptance: After running the script, `GET /diary/entries` returns 5 entries. `GET /persona/graph` returns a graph with at least 8 nodes (user + people + events + sentiments). The persona graph renders visually in the browser with multiple colored nodes and edges.
   Verify: Run `docker-compose exec backend python seed_data.py`. Open `http://localhost:3000/admin`, enter PIN, navigate to `/admin/persona` — confirm the graph renders with multiple connected nodes. Navigate to `/admin/diary` — confirm 5 entries in the table.
 
-- [ ] **11. GitHub repo — create repo and push all code**
+- [x] **11. GitHub repo — create repo and push all code**
   Spec ref: `spec.md > File Structure` (the full project to be pushed)
   What to build: Using the PAT Karthik provides: create a new public GitHub repo named `sdd-hack-voice-diary` under Karthik's account via the GitHub API. Initialize git in the project root if not already initialized. Create a `.gitignore` that excludes `.env`, `backend/data/`, `node_modules/`, `__pycache__/`, and `.pyc` files. Stage all project files, make an initial commit ("Initial commit: Wise Diary — full build"), add the remote, and push to main. Confirm the push succeeds and the repo is visible at `https://github.com/[username]/sdd-hack-voice-diary`.
   Acceptance: All project files (except `.env` and `backend/data/`) are visible in the GitHub repo. The repo is public. `.env.example` is present (not `.env`).
